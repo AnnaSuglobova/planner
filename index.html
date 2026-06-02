@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Dolce Vita - Планировщик</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand-block">
+        <h1>La Dolce Vita</h1>
+        <blockquote class="quote-cutout" id="quote-block">
+          <p class="quote-it">Il dolce far niente</p>
+          <p class="quote-ru">сладкое умение ничего не делать</p>
+        </blockquote>
+      </div>
+
+      <nav class="header-controls" aria-label="Навигация планировщика">
+        <div class="screen-switcher" role="group" aria-label="Экран">
+          <button class="screen-btn active" type="button" data-screen="week">Неделя</button>
+          <button class="screen-btn" type="button" data-screen="year">Год</button>
+        </div>
+
+        <div class="period-controls" role="group" aria-label="Период">
+          <button class="icon-btn" id="btn-prev" type="button" aria-label="Предыдущий период">‹</button>
+          <span class="period-label" id="period-label"></span>
+          <button class="icon-btn" id="btn-next" type="button" aria-label="Следующий период">›</button>
+          <button class="today-btn" id="btn-today" type="button">Oggi / Сегодня</button>
+        </div>
+
+        <button class="icon-btn settings-btn" id="btn-settings" type="button" aria-label="Настройки">⚙</button>
+      </nav>
+    </header>
+
+    <main class="screens-container">
+      <section class="screen" id="view-week" aria-label="Неделя"></section>
+      <section class="screen hidden" id="view-year" aria-label="Год"></section>
+    </main>
+  </div>
+
+  <dialog class="settings-modal" id="settings-modal">
+    <form method="dialog" class="settings-paper">
+      <div class="modal-header">
+        <h2>Настройки</h2>
+        <button class="icon-btn" type="submit" aria-label="Закрыть">×</button>
+      </div>
+      <div class="habit-settings" id="habit-settings"></div>
+      <div class="habit-add-row">
+        <input id="habit-name-input" type="text" placeholder="Новая привычка">
+        <button class="paper-btn" id="btn-add-habit" type="button">Добавить</button>
+      </div>
+      <div class="settings-divider"></div>
+      <div class="recurring-settings" id="recurring-settings"></div>
+      <div class="recurring-add-row">
+        <input id="recurring-task-input" type="text" maxlength="80" placeholder="Повторяющаяся задача">
+        <select id="recurring-day-select" aria-label="День недели">
+          <option value="0">Понедельник</option>
+          <option value="1">Вторник</option>
+          <option value="2">Среда</option>
+          <option value="3">Четверг</option>
+          <option value="4">Пятница</option>
+          <option value="5">Суббота</option>
+          <option value="6">Воскресенье</option>
+        </select>
+        <input id="recurring-start-input" type="date" aria-label="Начало периода">
+        <input id="recurring-end-input" type="date" aria-label="Конец периода">
+        <button class="paper-btn" id="btn-add-recurring" type="button">Добавить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
